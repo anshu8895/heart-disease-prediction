@@ -35,6 +35,28 @@ The model favours recall: it is meant as a **screening aid**, so it flags many h
 
 **Limitations:** the dataset is very small (180 patients, only 56 women), so the results should be validated on more data before any real clinical use.
 
+## Key plots
+
+**Categorical features vs heart disease:** thallium test result (`reversible_defect`), asymptomatic chest pain (type 4), more blocked vessels and exercise-induced angina show the highest disease rates.
+
+![Categorical features by heart disease](images/categorical_vs_target.png)
+
+**Numerical features vs heart disease:** patients with heart disease reach a lower max heart rate (median 142 vs 160 bpm) and have higher ST depression (`oldpeak`). Blood pressure and cholesterol barely differ.
+
+![Numerical features by heart disease](images/numerical_vs_target.png)
+
+**Threshold tuning:** the threshold that maximises the recall-weighted F2 score in cross-validation is 0.19, well below the default 0.50.
+
+![Threshold tuning](images/threshold_tuning.png)
+
+**Locked test set (36 patients):** all 16 heart disease patients caught, at the cost of 11 false alarms among 20 healthy patients.
+
+![Confusion matrix and ROC curve](images/confusion_matrix_roc.png)
+
+**What drives the prediction:** Logistic Regression coefficients. Red bars raise the risk, green bars lower it.
+
+![Logistic Regression coefficients](images/coefficients.png)
+
 ## How to run
 
 ```bash
