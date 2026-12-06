@@ -1,5 +1,9 @@
 # Heart Disease Prediction
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://heart-disease-prediction-anshu8895.streamlit.app/)
+
+**Live demo:** https://heart-disease-prediction-anshu8895.streamlit.app/
+
 A beginner-friendly machine learning project that predicts whether a patient has heart disease from 13 clinical features.
 
 - **Analysis and model:** [`Heart risk prediction.ipynb`](Heart%20risk%20prediction.ipynb)
@@ -7,7 +11,7 @@ A beginner-friendly machine learning project that predicts whether a patient has
 
 ## Streamlit app
 
-Enter a patient's details and get the model's calibrated heart disease risk, along with the decision at the chosen threshold.
+**[Try it live](https://heart-disease-prediction-anshu8895.streamlit.app/).** Enter a patient's details and get the model's calibrated heart disease risk, along with the decision at the chosen threshold.
 
 - **Threshold slider:** move it to see how recall and false alarms change. A hospital would pick the threshold based on its cardiology capacity. The default (0.24) is the F2-tuned threshold of the saved model.
 - **Trade-off chart and table:** recall and false alarm rate at every threshold, based on out-of-fold predictions for all 180 patients.
@@ -93,4 +97,6 @@ Tested with Python 3.13, scikit-learn 1.7.2, xgboost 3.4.1 and Streamlit 1.51 (s
 1. Sign in at [share.streamlit.io](https://share.streamlit.io) with your GitHub account.
 2. Click **Create app** and choose this repository, branch `main`, and main file `app.py`.
 3. Under **Advanced settings**, select **Python 3.13**.
-4. Click **Deploy**. The app gets a public link that you can add to the top of this README.
+4. Click **Deploy**. The app gets a public link.
+
+This repository's app is deployed at https://heart-disease-prediction-anshu8895.streamlit.app/. Every push to `main` redeploys it automatically.
