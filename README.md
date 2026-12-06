@@ -1,8 +1,21 @@
 # Heart Disease Prediction
 
-A beginner-friendly machine learning project that predicts whether a patient has heart disease from 13 clinical features. Built as the DataMites capstone project **PRCP-1016**.
+A beginner-friendly machine learning project that predicts whether a patient has heart disease from 13 clinical features.
 
-Everything is in one notebook: [`Heart risk prediction.ipynb`](Heart%20risk%20prediction.ipynb)
+- **Analysis and model:** [`Heart risk prediction.ipynb`](Heart%20risk%20prediction.ipynb)
+- **Interactive app:** [`app.py`](app.py), a Streamlit interface for trying the model
+
+## Streamlit app
+
+Enter a patient's details and get the model's calibrated heart disease risk, along with the decision at the chosen threshold.
+
+- **Threshold slider:** move it to see how recall and false alarms change. A hospital would pick the threshold based on its cardiology capacity. The default (0.24) is the F2-tuned threshold of the saved model.
+- **Trade-off chart and table:** recall and false alarm rate at every threshold, based on out-of-fold predictions for all 180 patients.
+- Inputs are limited to valid values, and nothing you enter is stored.
+
+![Streamlit app](images/app_screenshot.png)
+
+*Educational project, not medical advice.*
 
 ## What the notebook covers
 
@@ -63,9 +76,21 @@ The model favours recall: it is meant as a **screening aid**, so it flags many h
 git clone https://github.com/anshu8895/heart-disease-prediction.git
 cd heart-disease-prediction
 pip install -r requirements.txt
+
+# Open the notebook
 jupyter notebook "Heart risk prediction.ipynb"
+
+# Or start the app (opens in your browser at http://localhost:8501)
+streamlit run app.py
 ```
 
-Running the whole notebook also saves the final model as `heart_disease_model.joblib`.
+The trained model (`heart_disease_model.joblib`) is included, so the app works straight away. Running the whole notebook recreates it.
 
-Tested with Python 3.13, scikit-learn 1.7.2 and xgboost 3.4.1 (see `requirements.txt`).
+Tested with Python 3.13, scikit-learn 1.7.2, xgboost 3.4.1 and Streamlit 1.51 (see `requirements.txt`). Keep scikit-learn at 1.7.2, because the saved model is loaded with the version it was created with.
+
+## Deploy the app (Streamlit Community Cloud, free)
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with your GitHub account.
+2. Click **Create app** and choose this repository, branch `main`, and main file `app.py`.
+3. Under **Advanced settings**, select **Python 3.13**.
+4. Click **Deploy**. The app gets a public link that you can add to the top of this README.

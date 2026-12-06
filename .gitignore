@@ -5,8 +5,5 @@
 .ipynb_checkpoints/
 __pycache__/
 
-# Saved model - recreated by running the notebook
-*.joblib
-
 # DataMites project document (not redistributed)
 Data/description.docx
