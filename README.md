@@ -21,6 +21,8 @@ A beginner-friendly machine learning project that predicts whether a patient has
 
 *Educational project, not medical advice.*
 
+**Why the app might show "This app has gone to sleep":** it is hosted on the free Streamlit Community Cloud, which puts apps to sleep after 12 hours without visitors. A scheduled GitHub Action ([`keep-alive.yml`](.github/workflows/keep-alive.yml)) opens the app every 6 hours to keep it awake. If you still see the sleep page, click **"Yes, get this app back up!"** and wait about 30 seconds.
+
 ## What the notebook covers
 
 1. **Data analysis (EDA):** distributions, outliers, disease rate per category, correlations, and written observations after every plot.

@@ -1,0 +1,35 @@
+# Opens the Streamlit app every 6 hours so Community Cloud does not put it to sleep
+# (apps sleep after 12 hours without visitors). A failed run means the app did not load.
+name: Keep Streamlit app awake
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours (UTC)
+  workflow_dispatch:         # allows a manual run from the Actions tab
+
+jobs:
+  wake-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+
+      - name: Open the app (wake it up if it is asleep)
+        run: python scripts/keep_alive.py
+
+      - name: Save a screenshot if the app did not load
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keep-alive-failure
+          path: keep_alive_failure.png
+          if-no-files-found: ignore
